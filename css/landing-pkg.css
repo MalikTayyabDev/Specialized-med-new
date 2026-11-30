@@ -185,7 +185,7 @@
 .landing-reviewed {
   margin-top: 1rem;
   font-size: 0.82rem;
-  color: rgba(35, 31, 30, 0.6);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .landing-spec-panel {
@@ -691,7 +691,7 @@
 
 .landing-phone-card__screen span {
   font-size: 0.78rem;
-  color: rgba(35, 31, 30, 0.6);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .landing-phone-card__action {
@@ -744,4 +744,29 @@
 .landing-page--pkg .landing-definition > .landing-panel,
 .landing-page--pkg .landing-definition > .landing-phone-card {
   align-self: start;
+}
+
+/* Narrow phones: long button labels wrap instead of widening their column
+   past the viewport (e.g. "Explore the S-Patch Monitoring System" at 360px). */
+.landing-page--pkg .landing-definition > * {
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .landing-page--pkg .figma-btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Accessibility (WCAG AA): accent text and inline links on dark panels */
+.landing-callout-band .landing-h2__accent {
+  color: #ff7a84;
+}
+
+.landing-spec-panel a,
+.landing-callout-band a:not(.figma-btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

@@ -249,11 +249,13 @@ class Converter:
             t["class"] = ["landing-feature-card"]
             if not t.get("role") and t.parent and has(t.parent, "landing-feature-grid"):
                 t["role"] = "listitem"
+                t.name = "div"  # role=listitem is not allowed on <article>/<aside>
         for t in el.find_all(class_=["grid", "trust-grid", "monitor-grid", "benefit-grid"]):
             two = has(t, "grid-2") or has(t, "benefit-grid")
             t["class"] = ["landing-feature-grid"] + (["landing-feature-grid--2"] if two else [])
             for c in t.find_all(class_="landing-feature-card", recursive=False):
                 c["role"] = "listitem"
+                c.name = "div"  # role=listitem is not allowed on <article>/<aside>
             t["role"] = "list"
         for t in el.find_all(class_=["panel", "program-panel"]):
             t["class"] = ["landing-spec-panel"]

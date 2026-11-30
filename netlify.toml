@@ -6,6 +6,11 @@
 # Production canonical (PDF Stage 3.1): /mobile-cardiac-telemetry-mct/
 # Netlify Pretty URLs may strip the trailing slash on staging; production Apache (.htaccess) keeps it.
 
+# Keep the production URL format (/page.html) on staging: do not let Netlify
+# rewrite internal links to extensionless paths.
+[build.processing.html]
+  pretty_urls = false
+
 [[headers]]
   for = "/*"
   [headers.values]

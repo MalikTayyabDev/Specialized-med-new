@@ -2,7 +2,10 @@
 // Event catalog: documents/mct-landing-analytics-events.md
 // Do not push names, emails, phones, organizations, or free-text form fields.
 //
-// Load analytics after first paint / idle so PageSpeed LCP is not blocked.
+// Page views: analytics loads after first interaction or 12 s, so PageSpeed LCP is not blocked.
+// Confirmed leads: thanks.html sets window.__smLeadConfirmed before this script runs,
+// so GTM loads immediately and the sm_generate_lead event is sent without waiting.
+// Consent is handled by the GTM container's consent settings.
 
 (function () {
   function loadAnalytics() {
@@ -42,9 +45,17 @@
   }
 
   function schedule() {
-    // Keep GTM/Clarity out of the Lighthouse/PSI lab window (TBT).
+    // Page views only: keep GTM/Clarity out of the Lighthouse/PSI lab window (TBT).
     // First interaction still loads immediately so CTA events are not lost.
+    // Lead conversions never depend on this timer (see __smLeadConfirmed).
     window.setTimeout(loadAnalytics, 12000);
+  }
+
+  window.smLoadAnalytics = loadAnalytics;
+
+  if (window.__smLeadConfirmed) {
+    loadAnalytics();
+    return;
   }
 
   if (document.readyState === "complete") schedule();

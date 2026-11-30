@@ -501,7 +501,7 @@
   padding: 0;
   list-style: none;
   font-size: 0.85rem;
-  color: rgba(35, 31, 30, 0.6);
+  color: rgba(35, 31, 30, 0.72);
   text-align: left;
 }
 
@@ -523,7 +523,7 @@
 }
 
 .landing-breadcrumb__list a {
-  color: rgba(35, 31, 30, 0.6);
+  color: rgba(35, 31, 30, 0.72);
   text-decoration: none;
 }
 
@@ -1889,7 +1889,7 @@
 
 .landing-cta-form__optional {
   font-weight: 500;
-  color: rgba(35, 31, 30, 0.55);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .landing-cta-form__field--full {

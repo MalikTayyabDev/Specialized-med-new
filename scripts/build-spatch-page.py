@@ -42,7 +42,9 @@ FAQS = [
     ("How long does the S-Patch battery last?",
      "The current validated S-Patch battery specification is a minimum of 10 days per battery. A prescribed study "
      "may last up to 30 days; a study longer than the battery specification includes battery handling managed "
-     "according to the prescribed test and support workflow. A single battery is not stated to last 30 days."),
+     "according to the prescribed test and support workflow. A single battery is not stated to last 30 days. During "
+     "longer studies, battery changes and electrode replacement or repositioning follow the approved patient "
+     "instructions and the Specialized Medical support team's guidance."),
     ("Is the S-Patch water-resistant?",
      "The S-Patch is rated IP55, which indicates resistance to dust and water splashes during everyday wear. IP55 is "
      "not a waterproof rating. Patients should follow the approved use and care instructions supplied with their "
@@ -345,7 +347,7 @@ def body():
             <div><dt>1.57 in</dt><dd>Larger disk diameter</dd></div>
             <div><dt>1.41 in</dt><dd>Smaller disk diameter</dd></div>
           </dl>
-          <p class="landing-spec-panel__note">One battery is not stated to last 30 days: a study longer than the battery specification includes battery handling under the support workflow. Electrodes are repositioned only according to the approved patient instructions, and use and care always follow the instructions for the prescribed study. Compare all <a href="services/equipment.html">monitoring equipment options</a>.</p>
+          <p class="landing-spec-panel__note">One battery is not stated to last 30 days: a study longer than the battery specification includes battery handling under the support workflow. During longer studies, battery changes and electrode replacement or repositioning follow only the approved patient instructions, and use and care always follow the instructions for the prescribed study. Compare all <a href="services/equipment.html">monitoring equipment options</a>.</p>
         </aside>
       </div>
     </section>
@@ -381,9 +383,9 @@ def body():
         <h2 id="spatch-wear-heading" class="landing-h2">A Small Monitor That Stays Out of the <span class="landing-h2__accent">Patient&rsquo;s Way</span></h2>
         <p class="landing-p landing-section__intro">The S-Patch configuration is intentionally simple: two low-profile disks, one connecting lead and a dedicated phone that handles transmission.</p>
         <div class="landing-feature-grid" role="list">
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">Two-component design</h3><p class="landing-p">The disks sit on two instructed skin locations. The single lead can be routed beneath clothing to support a more discreet patient experience.</p></article>
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">Lightweight for daily wear</h3><p class="landing-p">At approximately 0.6 ounces, S-Patch is designed to minimize bulk while the patient moves through normal day-to-day activities.</p></article>
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">Repositionable electrodes</h3><p class="landing-p">Electrode positions can be changed on the skin as directed, helping avoid repeated stress on a single location while maintaining ECG acquisition.</p></article>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Two-component design</h3><p class="landing-p">The disks sit on two instructed skin locations. The single lead can be routed beneath clothing to support a more discreet patient experience.</p></div>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Lightweight for daily wear</h3><p class="landing-p">At approximately 0.6 ounces, S-Patch is designed to minimize bulk while the patient moves through normal day-to-day activities.</p></div>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Repositionable electrodes</h3><p class="landing-p">Electrodes may be repositioned only according to the approved patient instructions, which can help avoid repeated stress on a single skin location while maintaining ECG acquisition.</p></div>
         </div>
       </div>
     </section>
@@ -395,9 +397,9 @@ def body():
         <p class="landing-p landing-section__intro">The assigned monitoring phone connects to S-Patch over Bluetooth and transmits ECG data over a supported cellular network. The phone is dedicated to the study and keeps the patient experience intentionally simple.</p>
         <p class="landing-p landing-section__intro">Specialized Medical's Always Connected technology supports five cellular networks across two countries: AT&amp;T, T-Mobile and Verizon in the United States, and Telcel and AT&amp;T Mexico in Mexico. This expanded connectivity helps maintain live ECG data transmission in supported monitoring configurations, subject to available coverage and network conditions.</p>
         <div class="landing-feature-grid" role="list">
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">Only two patient screens</h3><p class="landing-p">Device Status and Log Symptoms—without web browsing, email, games or unnecessary settings.</p></article>
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">Automatic transmission</h3><p class="landing-p">Supported live workflows send ECG data as it is recorded, removing end-of-study batch uploads and related delays. See <a href="live-ecg-monitoring.html">LIVE ECG monitoring</a>.</p></article>
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">Five supported networks</h3><p class="landing-p">AT&amp;T, T-Mobile and Verizon in the United States, and Telcel and AT&amp;T Mexico in Mexico, so the workflow can use available coverage across diverse patient environments.</p></article>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Only two patient screens</h3><p class="landing-p">Device Status and Log Symptoms—without web browsing, email, games or unnecessary settings.</p></div>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Automatic transmission</h3><p class="landing-p">Supported live workflows send ECG data as it is recorded, removing end-of-study batch uploads and related delays. See <a href="live-ecg-monitoring.html">LIVE ECG monitoring</a>.</p></div>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Five supported networks</h3><p class="landing-p">AT&amp;T, T-Mobile and Verizon in the United States, and Telcel and AT&amp;T Mexico in Mexico, so the workflow can use available coverage across diverse patient environments.</p></div>
         </div>
       </div>
     </section>
@@ -408,9 +410,9 @@ def body():
         <h2 id="spatch-support-heading" class="landing-h2">Operational Issues Can Be Addressed While the <span class="landing-h2__accent">Study Is Active</span></h2>
         <p class="landing-p landing-section__intro">Live test-status visibility helps the support team identify practical problems that might otherwise reduce usable monitoring time.</p>
         <div class="landing-feature-grid landing-feature-grid--2" role="list">
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">What the team can follow</h3>
-            <ul class="landing-checks"><li>Battery status</li><li>Electrode contact and signal quality</li><li>Monitor-to-phone Bluetooth connection</li><li>Cellular communication</li><li>Whether ECG data is being received</li></ul></article>
-          <article class="landing-feature-card" role="listitem"><h3 class="landing-h3">What happens next</h3><p class="landing-p">If an operational indicator moves outside the expected range, Specialized Medical can contact the patient and help correct the issue. The team may guide the patient through electrode, battery, phone or connection steps before more monitoring time is lost.</p><p class="landing-p">This support concerns equipment and transmission status. Clinical findings are handled according to the ordered service and physician-prescribed notification protocol.</p></article>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">What the team can follow</h3>
+            <ul class="landing-checks"><li>Battery status</li><li>Electrode contact and signal quality</li><li>Monitor-to-phone Bluetooth connection</li><li>Cellular communication</li><li>Whether ECG data is being received</li></ul></div>
+          <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">What happens next</h3><p class="landing-p">If an operational indicator moves outside the expected range, Specialized Medical can contact the patient and help correct the issue. The team may guide the patient through electrode, battery, phone or connection steps before more monitoring time is lost.</p><p class="landing-p">This support concerns equipment and transmission status. Clinical findings are handled according to the ordered service and physician-prescribed notification protocol.</p></div>
         </div>
       </div>
     </section>

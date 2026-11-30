@@ -228,12 +228,14 @@
           window.dataLayer = window.dataLayer || []
           window.dataLayer.push({ event: "sm_generate_lead", form_name: leadForm, page_path: window.location.pathname })
         }
+        // Confirmed submission: js/analytics.js loads GTM immediately instead of after 12 s.
+        window.__smLeadConfirmed = true
       } catch (_) {
         window.location.replace(homeUrl())
       }
     })()
   </script>
-  <script src="js/analytics.js?v=329dbec6d8" defer></script>
+  <script src="js/analytics.js?v=957e34a7e9" defer></script>
 
   <script src="js/main.js?v=9a987e8d2e" defer></script>
 

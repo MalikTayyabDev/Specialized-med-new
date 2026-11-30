@@ -181,7 +181,7 @@
 .landing-reviewed {
   margin-top: 1rem;
   font-size: 0.82rem;
-  color: rgba(35, 31, 30, 0.6);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .landing-spec-panel {
@@ -403,4 +403,15 @@
 
 .landing-spec-panel a {
   color: #fff;
+}
+
+/* Accessibility (WCAG AA): accent text and inline links on dark panels */
+.landing-callout-band .landing-h2__accent {
+  color: #ff7a84;
+}
+
+.landing-spec-panel a,
+.landing-callout-band a:not(.figma-btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
