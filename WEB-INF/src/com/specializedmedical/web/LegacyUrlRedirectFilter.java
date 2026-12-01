@@ -20,6 +20,15 @@ import java.util.Map;
  * Optional init-param "canonicalOrigin" (e.g. https://www.specialized-med.com)
  * makes every redirect target that origin; without it the request's own
  * scheme and host are used.
+ *
+ * Optional init-param "enforceCanonicalOrigin" (true/false, needs
+ * canonicalOrigin): any request whose scheme or host differs from the
+ * canonical origin (http://, non-www) is sent there with one 301, keeping the
+ * path and query string. This covers pages and assets alike. A legacy path is
+ * resolved in the same hop (http://specialized-med.com/faq/ goes straight to
+ * https://www.specialized-med.com/faq.html). Requests to localhost or an IP
+ * address are never redirected, so local testing keeps working. Behind a
+ * proxy that terminates TLS, the X-Forwarded-Proto header is honoured.
  */
 public class LegacyUrlRedirectFilter implements Filter {
 
@@ -52,13 +61,23 @@ public class LegacyUrlRedirectFilter implements Filter {
     }
 
     private String canonicalOrigin;
+    private boolean enforceCanonicalOrigin;
+    private String canonicalScheme;
+    private String canonicalHost;
 
     @Override
     public void init(FilterConfig filterConfig) {
         String origin = filterConfig.getInitParameter("canonicalOrigin");
         if (origin != null && !origin.trim().isEmpty()) {
             canonicalOrigin = origin.trim().replaceAll("/+$", "");
+            int sep = canonicalOrigin.indexOf("://");
+            if (sep > 0) {
+                canonicalScheme = canonicalOrigin.substring(0, sep).toLowerCase(Locale.ROOT);
+                canonicalHost = canonicalOrigin.substring(sep + 3).toLowerCase(Locale.ROOT);
+            }
         }
+        enforceCanonicalOrigin = canonicalHost != null
+            && "true".equalsIgnoreCase(String.valueOf(filterConfig.getInitParameter("enforceCanonicalOrigin")).trim());
     }
 
     @Override
@@ -70,10 +89,16 @@ public class LegacyUrlRedirectFilter implements Filter {
 
         String path = req.getRequestURI().substring(req.getContextPath().length());
         String target = REDIRECTS.get(path.toLowerCase(Locale.ROOT));
+        boolean wrongOrigin = enforceCanonicalOrigin && !isCanonical(req);
 
-        if (target == null) {
+        if (target == null && !wrongOrigin) {
             chain.doFilter(request, response);
             return;
+        }
+        if (target == null) {
+            // Same path on the canonical origin (pages, assets and missing paths,
+            // which then return 404 there).
+            target = path.isEmpty() ? "/" : path;
         }
 
         String origin = canonicalOrigin != null ? canonicalOrigin : requestOrigin(req);
@@ -87,6 +112,27 @@ public class LegacyUrlRedirectFilter implements Filter {
         res.setHeader("Location", location);
         res.setHeader("Cache-Control", "public, max-age=86400");
         res.setContentLength(0);
+    }
+
+    private boolean isCanonical(HttpServletRequest req) {
+        String host = String.valueOf(req.getServerName()).toLowerCase(Locale.ROOT);
+        if (isLocalOrIp(host)) {
+            return true;
+        }
+        String scheme = req.getScheme();
+        String forwarded = req.getHeader("X-Forwarded-Proto");
+        if (forwarded != null && !forwarded.trim().isEmpty()) {
+            scheme = forwarded.split(",")[0].trim();
+        }
+        return host.equals(canonicalHost) && canonicalScheme.equalsIgnoreCase(scheme);
+    }
+
+    static boolean isLocalOrIp(String host) {
+        return host.equals("localhost")
+            || host.endsWith(".localhost")
+            || host.matches("[0-9.]+")
+            || host.contains(":")          // IPv6 literal
+            || host.startsWith("[");
     }
 
     private static String requestOrigin(HttpServletRequest req) {

@@ -23,6 +23,11 @@ import java.util.regex.Pattern;
  * X-Robots-Tag header to every response, so pages, images, sitemap.xml and
  * llms.txt are all kept out of search indexes. Leave it empty in production.
  * scripts/set-indexing.mjs switches it together with the page meta tags.
+ *
+ * Optional init-param "hsts" (e.g. "max-age=31536000") adds a
+ * Strict-Transport-Security header to responses served over HTTPS only
+ * (directly or via X-Forwarded-Proto: https). Add includeSubDomains only after
+ * every subdomain is verified on HTTPS.
  */
 public class HtmlCacheFilter implements Filter {
 
@@ -35,6 +40,7 @@ public class HtmlCacheFilter implements Filter {
         Pattern.CASE_INSENSITIVE);
 
     private String robotsTag = "";
+    private String hsts = "";
 
     @Override
     public void doFilter(
@@ -52,6 +58,10 @@ public class HtmlCacheFilter implements Filter {
             res.setHeader("X-Robots-Tag", robotsTag);
         }
 
+        if (!hsts.isEmpty() && isHttps(req)) {
+            res.setHeader("Strict-Transport-Security", hsts);
+        }
+
         if (isHtmlRoute(path)) {
             res.setHeader("Cache-Control", HTML_POLICY);
         } else if (isVersionedAsset(path, req.getQueryString())) {
@@ -59,6 +69,14 @@ public class HtmlCacheFilter implements Filter {
         }
 
         chain.doFilter(request, response);
+    }
+
+    static boolean isHttps(HttpServletRequest req) {
+        String forwarded = req.getHeader("X-Forwarded-Proto");
+        if (forwarded != null && !forwarded.trim().isEmpty()) {
+            return "https".equalsIgnoreCase(forwarded.split(",")[0].trim());
+        }
+        return req.isSecure();
     }
 
     static boolean isHtmlRoute(String path) {
@@ -84,6 +102,8 @@ public class HtmlCacheFilter implements Filter {
     public void init(FilterConfig filterConfig) {
         String value = filterConfig.getInitParameter("robotsTag");
         robotsTag = value == null ? "" : value.trim();
+        String hstsValue = filterConfig.getInitParameter("hsts");
+        hsts = hstsValue == null ? "" : hstsValue.trim();
     }
 
     @Override

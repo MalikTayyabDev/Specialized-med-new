@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node scripts/local-dev-server.mjs",
     "build": "node scripts/prepare-netlify-publish-dir.mjs",
+    "build:production": "node scripts/build-production.mjs",
     "build:mct": "node scripts/build-mct-landing-html.mjs",
     "build:chrome": "node scripts/build-chrome-css.mjs",
     "build:landing-mct": "node scripts/build-landing-mct-css.mjs",
@@ -17,5 +18,8 @@
     "seo:noindex": "node scripts/set-indexing.mjs noindex",
     "seo:index": "node scripts/set-indexing.mjs index",
     "seo:status": "node scripts/set-indexing.mjs status"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
   }
 }

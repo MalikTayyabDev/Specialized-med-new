@@ -114,7 +114,7 @@ def jsonld():
     graph = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Organization", "@id": SITE + "#organization", "name": "Specialized Medical LLC", "url": SITE,
+            {"@type": "Organization", "@id": SITE + "#organization", "name": "Specialized Medical, LLC", "url": SITE,
              "email": "info@specialized-med.com", "telephone": "+1-855-773-2633",
              "logo": SITE + "images/figma-assets/brand-logo.webp",
              "address": {"@type": "PostalAddress", "streetAddress": "34145 Pacific Coast Highway, #700",

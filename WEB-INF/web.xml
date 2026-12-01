@@ -15,12 +15,17 @@
     <filter>
         <filter-name>LegacyUrlRedirectFilter</filter-name>
         <filter-class>com.specializedmedical.web.LegacyUrlRedirectFilter</filter-class>
-        <!-- Optional: send every redirect straight to the production origin.
+        <!-- Every redirect targets the production origin, and http:// or non-www
+             requests (pages and assets) are sent there with one 301.
+             localhost and IP-address requests are never redirected. -->
         <init-param>
             <param-name>canonicalOrigin</param-name>
             <param-value>https://www.specialized-med.com</param-value>
         </init-param>
-        -->
+        <init-param>
+            <param-name>enforceCanonicalOrigin</param-name>
+            <param-value>true</param-value>
+        </init-param>
     </filter>
 
     <filter-mapping>
@@ -37,12 +42,46 @@
             <param-name>robotsTag</param-name>
             <param-value>noindex, nofollow</param-value>
         </init-param>
+        <!-- HSTS on HTTPS responses only. Add includeSubDomains only after every
+             subdomain has been verified on HTTPS. -->
+        <init-param>
+            <param-name>hsts</param-name>
+            <param-value>max-age=31536000</param-value>
+        </init-param>
     </filter>
 
     <filter-mapping>
         <filter-name>HtmlCacheFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+
+    <!-- Tomcat's static file servlet, with pre-compressed responses: when the
+         browser accepts it, page.html is answered from page.html.br or
+         page.html.gz (created by npm run build:production) with the right
+         Content-Encoding and Vary headers. Files without a compressed copy are
+         served as usual. -->
+    <servlet>
+        <servlet-name>default</servlet-name>
+        <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
+        <init-param>
+            <param-name>debug</param-name>
+            <param-value>0</param-value>
+        </init-param>
+        <init-param>
+            <param-name>listings</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <init-param>
+            <param-name>precompressed</param-name>
+            <param-value>br=.br,gzip=.gz</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
 
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>

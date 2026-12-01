@@ -16,7 +16,8 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const rootArg = process.argv.indexOf("--root")
+const root = rootArg > 0 ? path.resolve(process.argv[rootArg + 1]) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const mode = (process.argv[2] || "").toLowerCase()
 if (!["index", "noindex", "status"].includes(mode)) {
   console.error("Usage: node scripts/set-indexing.mjs <noindex|index|status>")

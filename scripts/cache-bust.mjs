@@ -18,7 +18,8 @@ import path from "node:path"
 import crypto from "node:crypto"
 import { fileURLToPath } from "node:url"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const rootArg = process.argv.indexOf("--root")
+const root = rootArg > 0 ? path.resolve(process.argv[rootArg + 1]) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const ASSET_EXT = /\.(css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|mp4|webm)$/i
 const SKIP = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i // http:, https:, data:, mailto:, tel:, //host, #hash
 const checkOnly = process.argv.includes("--check")

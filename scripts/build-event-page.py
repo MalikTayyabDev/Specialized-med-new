@@ -96,11 +96,11 @@ FAQS = [
 ]
 
 COMPARE = [
-    ("holter-monitoring-services.html", "24–48 Hour Holter Monitoring", "24–48 hours",
+    ("holter-monitoring-services.html", "24–48 Hour Holter Monitoring", "24 to 48 hours",
      "Continuous ECG recording", "After the final report is generated"),
     ("long-term-holter-monitoring.html", "Extended Holter Through 7 Days", "More than 48 hours through 7 days",
      "Longer continuous ECG recording", "After the final report is generated"),
-    ("extended-holter-monitoring-8-14-days.html", "8–14 Day Extended Holter", "8–14 days",
+    ("extended-holter-monitoring-8-14-days.html", "8–14 Day Extended Holter", "8 to 14 days",
      "Longer continuous ECG recording", "After the final report is generated"),
     (PAGE, "Cardiac Event Monitoring", "Up to 30 days",
      "Patient-triggered and selected automatic events, when enabled",
@@ -313,7 +313,7 @@ def body():
             INTERMITTENT SYMPTOMS | LIVE TEST STATUS | PHYSICIAN-DIRECTED NOTIFICATIONS
           </p>
           <h1 id="event-hero-heading" class="landing-hero__title">Cardiac Event Monitoring for <span class="landing-hero__title-accent">Physician Practices</span></h1>
-          <p class="landing-hero__lead landing-answer">Cardiac event monitoring captures ECG information associated with intermittent symptoms or selected automatically detected rhythm events over a prescribed period of up to 30 days. It helps the ordering clinician evaluate symptoms that may not occur during a short Holter study.{cite(1, 2)}</p>
+          <p class="landing-hero__lead landing-answer">A cardiac event monitor captures ECG information associated with symptoms or selected automatically detected events, depending on the prescribed configuration. Specialized Medical provides cardiac event monitoring for up to 30 days, with symptom logging and communication of qualifying findings under the ordering physician’s notification protocol.{cite(1, 2)}</p>
           <p class="landing-hero__lead">Specialized Medical combines connected monitoring, a simple patient symptom logger, LIVE technical-status visibility and patient support. Qualifying findings are presented during the study according to the ordering physician&rsquo;s notification protocol, followed by a physician-ready final report.</p>
           <div class="landing-hero__actions">
             {demo_link("hero")}

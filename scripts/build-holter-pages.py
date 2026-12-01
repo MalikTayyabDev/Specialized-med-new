@@ -56,10 +56,13 @@ PAGES = [
         "focus_mobile": "69% 46%",
         "tone": "light",
         "alt": "Patient wearing a two-disc S-Patch ECG monitor during an office visit.",
-        "lead": "A 24–48-hour Holter monitor continuously records the patient’s electrocardiogram (ECG) over one "
-                "to two days. With LIVE TEST STATUS VISIBILITY on connected studies, Specialized Medical can "
-                "spot and help resolve technical issues while the patient wears the monitor. Clinical findings "
-                "are presented in the final report after the study and analysis are complete.",
+        "lead": "Holter monitoring continuously records the heart’s electrical activity for 24 to 48 hours. On a "
+                "connected study, Specialized Medical can check battery status, electrode contact and connectivity "
+                "and help the patient correct technical issues during wear. The ordering clinician receives the "
+                "clinical findings in the final report.",
+        "faq_extra": [("What is cardiac Holter monitoring?",
+                       "A Holter monitor continuously records an ECG during the prescribed wear period so the "
+                       "ordering clinician can review the recording after the study.")],
         "cta": "Request a 24–48 Hour Holter Demo",
         "interest": "24–48 Hour Holter",
         "fit_h2": 'When a Short Holter Study <span class="landing-h2__accent">May Help</span>',
@@ -134,10 +137,10 @@ PAGES = [
         "focus_mobile": "66% 44%",
         "tone": "light",
         "alt": "Patient at home wearing an S-Patch ECG monitor with two connected electrode discs.",
-        "lead": "This extended Holter service continuously records the patient’s ECG for more than 48 hours and up "
-                "to 7 days. With LIVE TEST STATUS VISIBILITY on connected studies, Specialized Medical can help "
-                "address electrode or connection problems before more recording time is lost. Clinical findings "
-                "are presented in the final report after the study and analysis are complete.",
+        "lead": "Extended Holter monitoring continuously records the ECG for more than 48 hours and up to 7 days. A "
+                "7-day Holter monitor gives the practice a longer recording window. On connected studies, "
+                "Specialized Medical can help the patient resolve technical issues during wear. The ordering "
+                "clinician receives clinical findings in the final report.",
         "cta": "Request a 7-Day Holter Demo",
         "interest": "Extended Holter Through 7 Days",
         "fit_h2": 'Why Record for More Than <span class="landing-h2__accent">48 Hours?</span>',
@@ -213,10 +216,10 @@ PAGES = [
         "focus_mobile": "72% 45%",
         "tone": "navy",
         "alt": "Patient reading at home while wearing a two-disc S-Patch ECG monitor.",
-        "lead": "An 8–14-day extended Holter continuously records the patient’s ECG across a longer prescribed "
-                "window. With LIVE TEST STATUS VISIBILITY on connected studies, Specialized Medical can help keep a "
-                "longer recording on track by spotting and addressing technical problems as they arise. Clinical "
-                "findings are presented in the final report after the study and analysis are complete.",
+        "lead": "8–14 day extended Holter monitoring continuously records the ECG for the prescribed wear period. A "
+                "14-day Holter monitor provides the longest continuous Holter recording window in this program. On "
+                "connected studies, Specialized Medical can help the patient resolve technical issues during wear. "
+                "The ordering clinician receives clinical findings in the final report.",
         "cta": "Request an 8–14 Day Holter Demo",
         "interest": "8–14 Day Extended Holter",
         "fit_h2": 'When More Than Seven Days of Recording <span class="landing-h2__accent">May Help</span>',
@@ -282,11 +285,11 @@ PAGES = [
 ]
 
 COMPARE_ROWS = [
-    ("holter-monitoring-services.html", "24–48 Hour Holter", "24–48 hours",
+    ("holter-monitoring-services.html", "24–48 Hour Holter Monitoring", "24 to 48 hours",
      "LIVE TEST STATUS VISIBILITY on connected studies", "In the final report after the study and analysis are complete"),
     ("long-term-holter-monitoring.html", "Extended Holter Through 7 Days", "More than 48 hours through 7 days",
      "LIVE TEST STATUS VISIBILITY on connected studies", "In the final report after the study and analysis are complete"),
-    ("extended-holter-monitoring-8-14-days.html", "8–14 Day Extended Holter", "8–14 days",
+    ("extended-holter-monitoring-8-14-days.html", "8–14 Day Extended Holter", "8 to 14 days",
      "LIVE TEST STATUS VISIBILITY on connected studies", "In the final report after the study and analysis are complete"),
     ("mobile-cardiac-telemetry-mct.html", "Mobile Cardiac Telemetry (MCT)", "Up to 30 days, as prescribed",
      "Attended surveillance and LIVE technical status when connected",
@@ -356,7 +359,7 @@ def jsonld(p):
                 ],
             },
             {
-                "@type": "Organization", "@id": SITE + "#organization", "name": "Specialized Medical LLC",
+                "@type": "Organization", "@id": SITE + "#organization", "name": "Specialized Medical, LLC",
                 "url": SITE, "telephone": "+1-855-773-2633", "email": "info@specialized-med.com",
                 "logo": SITE + "images/figma-assets/brand-logo.webp",
                 "address": {"@type": "PostalAddress", "streetAddress": "34145 Pacific Coast Highway, #700",
@@ -398,7 +401,7 @@ def page_body(p):
                 <td data-label="When clinical findings are presented">{when}</td>
               </tr>""")
 
-    faqs = list(p["faqs"]) + [LIVE_FAQ]
+    faqs = list(p["faqs"]) + [LIVE_FAQ] + list(p.get("faq_extra", []))
     faq_items = []
     for i, (q, a) in enumerate(faqs):
         first = i == 0
