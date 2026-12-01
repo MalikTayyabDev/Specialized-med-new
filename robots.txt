@@ -31,7 +31,6 @@ Disallow: /cgi-bin/
 Disallow: /admin/
 Disallow: /login/
 Disallow: /tmp/
-Disallow: /*.jsp
 
 # Allow important assets
 Allow: /*.css$
