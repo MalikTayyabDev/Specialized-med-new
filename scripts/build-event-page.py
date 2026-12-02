@@ -23,7 +23,8 @@ ALT = ("Young adult woman holding an assigned phone while wearing a two-componen
 IMG = "cardiac-event-monitoring-hero"
 IMG_URL = SITE + "images/landing/" + IMG + ".jpg"
 DEMO = PAGE + "#request-event-demo"
-UPDATED_TEXT = "November 23, 2026"
+UPDATED_TEXT = "December 1, 2026"
+UPDATED_ISO = "2026-12-01"
 
 ISHNE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931745/"
 AHA = ("https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia/"
@@ -136,7 +137,7 @@ def jsonld():
              "description": DESC, "inLanguage": "en-US", "isPartOf": {"@id": SITE + "#website"},
              "publisher": org, "author": {"@id": CANON + "#author"},
              "mainEntity": {"@id": CANON + "#service"}, "primaryImageOfPage": {"@id": CANON + "#primaryimage"},
-             "breadcrumb": {"@id": CANON + "#breadcrumb"}},
+             "breadcrumb": {"@id": CANON + "#breadcrumb"}, "dateModified": UPDATED_ISO},
             {"@type": "Service", "@id": CANON + "#service", "name": "Cardiac Event Monitoring",
              "serviceType": "Ambulatory cardiac event monitoring", "url": CANON, "provider": org,
              "areaServed": {"@type": "Country", "name": "United States"},

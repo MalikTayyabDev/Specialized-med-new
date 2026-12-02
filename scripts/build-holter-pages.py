@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.specialized-med.com/"
 HUB = SITE + "cardiac-monitoring-services.html"
-TODAY_ISO = "2026-11-19"
-TODAY_TEXT = "November 19, 2026"
+TODAY_ISO = "2026-12-01"
+TODAY_TEXT = "December 1, 2026"
 
 ISHNE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931745/"
 CMS_ARTICLE = "https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleId=60292"

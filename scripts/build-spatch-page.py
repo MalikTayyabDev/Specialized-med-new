@@ -26,6 +26,7 @@ IMG_URL = SITE + "images/landing/" + IMG + "-1920.jpg"
 IMG_ALT = "Patient wearing the two-component S-Patch cardiac monitor while a clinician checks placement"
 REVIEW_ISO = "2026-11-25"
 REVIEW_TEXT = "November 25, 2026"
+MODIFIED_ISO = "2026-11-30"  # last substantive content edit
 DEMO = PAGE + "#request-demo"
 
 FAQS = [
@@ -150,7 +151,7 @@ def jsonld():
              "inLanguage": "en-US", "isPartOf": {"@id": SITE + "#website"},
              "about": [{"@id": CANON + "#device"}, {"@id": CANON + "#service"}],
              "primaryImageOfPage": img, "publisher": org, "breadcrumb": {"@id": CANON + "#breadcrumb"},
-             "datePublished": REVIEW_ISO, "dateModified": REVIEW_ISO, "lastReviewed": REVIEW_ISO,
+             "datePublished": REVIEW_ISO, "dateModified": MODIFIED_ISO, "lastReviewed": REVIEW_ISO,
              "specialty": "https://schema.org/Cardiovascular"},
             {"@type": "BreadcrumbList", "@id": CANON + "#breadcrumb", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
