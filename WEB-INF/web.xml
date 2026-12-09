@@ -83,6 +83,13 @@
         <url-pattern>/</url-pattern>
     </servlet-mapping>
 
+    <!-- Declare UTF-8 on text responses so browsers never guess the encoding. -->
+    <mime-mapping><extension>html</extension><mime-type>text/html;charset=UTF-8</mime-type></mime-mapping>
+    <mime-mapping><extension>css</extension><mime-type>text/css;charset=UTF-8</mime-type></mime-mapping>
+    <mime-mapping><extension>js</extension><mime-type>text/javascript;charset=UTF-8</mime-type></mime-mapping>
+    <mime-mapping><extension>xml</extension><mime-type>application/xml;charset=UTF-8</mime-type></mime-mapping>
+    <mime-mapping><extension>txt</extension><mime-type>text/plain;charset=UTF-8</mime-type></mime-mapping>
+
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>
