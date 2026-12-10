@@ -25,6 +25,9 @@ ISHNE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931745/"
 CMS_ARTICLE = "https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleId=60292"
 CMS_NCD = "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=179"
 BARRETT = "https://pubmed.ncbi.nlm.nih.gov/24384108/"
+MAYO_PVC = "https://www.mayoclinic.org/diseases-conditions/premature-ventricular-contractions/diagnosis-treatment/drc-20376762"
+MAYO_HOLTER = "https://www.mayoclinic.org/tests-procedures/holter-monitor/about/pac-20385039"
+AHA_HOLTER = "https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia/holter-monitor"
 
 LIVE_FAQ = (
     "What does LIVE TEST STATUS VISIBILITY mean during a Holter study?",
@@ -44,9 +47,9 @@ PAGES = [
         "file": "holter-monitoring-services.html",
         "slug": "holter-monitoring-services",
         "service_id": "holter_24_48h",
-        "title": "24–48 Hour Holter Monitoring | Specialized Medical",
-        "description": "24–48 hour Holter with continuous ECG recording, LIVE TEST STATUS VISIBILITY on "
-                       "connected studies, and clinical findings in the final report.",
+        "title": "24–48 Hour Holter Monitor Test | Specialized Medical",
+        "description": "Learn how a 24–48-hour Holter monitor test records ECG, what patients can expect during "
+                       "wear, and what your practice receives in the final report.",
         "crumb": "24–48 Hour Holter",
         "h1": "24–48 Hour Holter Monitoring",
         "h1_html": '24–48 Hour <span class="landing-hero__title-accent">Holter Monitoring</span>',
@@ -56,13 +59,23 @@ PAGES = [
         "focus_mobile": "69% 46%",
         "tone": "light",
         "alt": "Patient wearing a two-disc S-Patch ECG monitor during an office visit.",
-        "lead": "Holter monitoring continuously records the heart’s electrical activity for 24 to 48 hours. On a "
-                "connected study, Specialized Medical can check battery status, electrode contact and connectivity "
-                "and help the patient correct technical issues during wear. The ordering clinician receives the "
-                "clinical findings in the final report.",
+        "lead": "A Holter heart monitor is a wearable ECG device that continuously records the heart’s electrical "
+                "activity during the prescribed 24–48-hour study. During connected Holter ECG monitoring, "
+                "Specialized Medical uses LIVE TEST STATUS VISIBILITY to check battery status, electrode contact, "
+                "connectivity, and whether ECG data is being received. Our team can help resolve technical issues "
+                "during wear. The ordering clinician receives the findings in the final report after the study and "
+                "analysis are complete.",
         "faq_extra": [("What is cardiac Holter monitoring?",
                        "A Holter monitor continuously records an ECG during the prescribed wear period so the "
-                       "ordering clinician can review the recording after the study.")],
+                       "ordering clinician can review the recording after the study."),
+                      ("Why might a clinician use a Holter monitor for PVCs?",
+                       "A Holter monitor can record premature ventricular contractions (PVCs) if they occur during "
+                       "the study. The ordering clinician can review how often PVCs appeared in the available "
+                       "recording and compare the rhythm with the times the patient logged symptoms. The clinician "
+                       "decides whether a longer recording would help answer the clinical question."
+                       + cite(4, MAYO_PVC))],
+        "extra_refs": [(MAYO_PVC, "Mayo Clinic. Premature ventricular contractions (PVCs): diagnosis and treatment"),
+                       (MAYO_HOLTER, "Mayo Clinic. Holter monitor")],
         "cta": "Request a 24–48 Hour Holter Demo",
         "interest": "24–48 Hour Holter",
         "fit_h2": 'When a Short Holter Study <span class="landing-h2__accent">May Help</span>',
@@ -74,23 +87,30 @@ PAGES = [
             "clinician selects the test based on the history, symptoms and question the study needs to answer."
             + cite(1, ISHNE),
         ],
-        "flow_h2": 'What Happens During the <span class="landing-h2__accent">First 48 Hours?</span>',
+        "flow_h2": 'What Happens During a <span class="landing-h2__accent">Holter Monitor Test?</span>',
         "flow_id": "holter-24-48-workflow-heading",
         "flow": [
-            "The practice enrolls the patient, applies the wearable and explains how to record symptoms and whom "
-            "to call for help. For a LIVE STREAMING study, the S-Patch connects by Bluetooth to an assigned "
-            "phone, which sends ECG data when cellular connectivity is available. Specialized Medical can check "
-            "indicators such as battery status, electrode contact and whether ECG data is being received. If the "
-            "team detects a technical issue, it can contact the patient to help resolve it while there is still "
-            "time to preserve part of the short recording window.",
+            "During a 24–48-hour Holter monitor test, the wearable records ECG while the patient follows the "
+            "instructions for daily activities and symptom logging. On connected studies, the S-Patch connects by "
+            "Bluetooth to the assigned phone, which transmits ECG data when cellular service is available."
+            + cite(5, MAYO_HOLTER),
+        ],
+        "steps": [
+            ("Enroll and confirm.", "The practice enrolls the patient and confirms the prescribed recording duration."),
+            ("Fit and explain.", "The practice applies the S-Patch and explains how to log symptoms and reach support."),
+            ("Record and support.", "Specialized Medical can check whether ECG data is being received on connected "
+                                    "studies and can help with technical issues during wear."),
+            ("Deliver the final report.", "The ordering clinician receives the findings after the study and analysis "
+                                          "are complete."),
         ],
         "report_h2": 'What the Clinician Gets <span class="landing-h2__accent">After the Study</span>',
         "report_id": "holter-24-48-report-heading",
         "report": [
-            "The final report summarizes available ECG findings for the ordering clinician. It may include "
-            "heart-rate and rhythm information, ectopy, representative ECG strips and any available "
-            "symptom-to-rhythm correlations. The clinician reviews the report alongside the patient’s history "
-            "and other findings.",
+            "The ordering clinician receives the final report after the study and analysis are complete. The "
+            "clinician can review the available ECG for early beats such as premature atrial contractions (PACs) "
+            "and premature ventricular contractions (PVCs), atrial fibrillation or flutter, fast or slow heart "
+            "rhythms, and pauses or signs of heart block. The report may include representative ECG strips and "
+            "comparisons between the recorded rhythm and the times the patient logged symptoms." + cite(1, ISHNE),
         ],
         "evidence": None,
         "codes": ("Up to and including 48 hours", "93224", "93225", "93226", "93227"),
@@ -118,70 +138,70 @@ PAGES = [
              "Follow the instructions provided with your monitor and call the support number supplied with your "
              "study if you need help."),
         ],
-        "form_intro": "See how your practice can enroll patients, verify setup, and review a completed "
-                      "short-duration Holter report.",
+        "form_intro": "For physician practices. See how your team can set up a 24–48-hour Holter study, check the "
+                      "status of a connected study during wear, and review the final ECG report.",
     },
     {
         "file": "long-term-holter-monitoring.html",
         "slug": "long-term-holter-monitoring",
         "service_id": "holter_over_48h_to_7d",
-        "title": "Up to 7-Day Extended Holter Monitoring | Specialized Medical",
-        "description": "Extended Holter for more than 48 hours through 7 days, with LIVE TEST STATUS VISIBILITY on "
-                       "connected studies and clinical findings in the final report.",
+        "title": "Long-Term Holter Monitoring Through 7 Days | Specialized Medical",
+        "description": "Long-term Holter monitoring for more than 48 hours through 7 days. Record continuous ECG and "
+                       "get clinical findings in a final report.",
         "crumb": "Extended Holter Through 7 Days",
-        "h1": "Extended Holter Monitoring Through 7 Days",
-        "h1_html": 'Extended Holter Monitoring <span class="landing-hero__title-accent">Through 7 Days</span>',
+        "h1": "Long-Term Holter Monitoring Through 7 Days",
+        "h1_html": 'Long-Term Holter Monitoring <span class="landing-hero__title-accent">Through 7 Days</span>',
         "image": "holter-over-48-hours-to-7-days-hero",
         "image_size": (1817, 866),
         "focus": "66% 46%",
         "focus_mobile": "66% 44%",
         "tone": "light",
         "alt": "Patient at home wearing an S-Patch ECG monitor with two connected electrode discs.",
-        "lead": "Extended Holter monitoring continuously records the ECG for more than 48 hours and up to 7 days. A "
-                "7-day Holter monitor gives the practice a longer recording window. On connected studies, "
-                "Specialized Medical can help the patient resolve technical issues during wear. The ordering "
-                "clinician receives clinical findings in the final report.",
+        "lead": "Specialized Medical provides long-term Holter monitoring for more than 48 hours through 7 days, as "
+                "prescribed. The wearable acts as a continuous heart monitor, recording an ECG while the patient "
+                "goes about daily activities. On connected studies, our team can check test status and help resolve "
+                "technical issues during wear. The ordering clinician receives the clinical findings in a final "
+                "report.",
         "cta": "Request a 7-Day Holter Demo",
         "interest": "Extended Holter Through 7 Days",
-        "fit_h2": 'Why Record for More Than <span class="landing-h2__accent">48 Hours?</span>',
+        "fit_h2": 'Why a 7-Day Holter Monitor <span class="landing-h2__accent">May Be Ordered</span>',
         "fit_id": "holter-7-day-why-heading",
         "fit": [
-            "A clinician may choose a multi-day recording when a 24–48-hour window may be too short to answer the "
-            "clinical question. The longer window gives the clinician more opportunity to match reported symptoms "
-            "with available ECG data and review rhythm patterns across several days. The prescription determines "
-            "the recording period and monitoring type." + cite(1, ISHNE),
-            'When a longer continuous recording is needed, Specialized Medical also offers an '
-            '<a href="extended-holter-monitoring-8-14-days.html">8–14 day extended Holter</a>.',
+            "A clinician may order a long-term heart monitor when symptoms occur only on some days. Recording over "
+            "several days gives the clinician more time to review rhythm patterns and compare the available ECG "
+            "with the times a patient logs symptoms. The clinician chooses the recording length based on the "
+            "clinical question." + cite(1, ISHNE),
+            'For a prescribed recording of 8 to 14 days, see '
+            '<a href="extended-holter-monitoring-8-14-days.html">8–14 Day Extended Holter Monitoring</a>.',
         ],
-        "flow_h2": 'Keeping a Multi-Day Holter Study <span class="landing-h2__accent">Connected</span>',
+        "flow_h2": 'How a Multi-Day Holter Study <span class="landing-h2__accent">Stays on Track</span>',
         "flow_id": "holter-7-day-workflow-heading",
         "flow": [
-            "The practice confirms the prescribed duration and reviews the instructions for the wearable, assigned "
-            "phone and symptom logging at setup. With the LIVE STREAMING option, Specialized Medical can follow "
-            "battery status, electrode contact, connectivity and data receipt while the study is underway. The "
-            "support team can help troubleshoot technical issues it identifies so the patient can continue the "
-            "prescribed study and preserve as much usable recording time as possible. Follow the study "
-            "instructions for skin care, water exposure and equipment return.",
+            "At setup, the practice confirms the recording length, explains how to wear the S-Patch, and shows the "
+            "patient how to log symptoms. On connected studies, LIVE TEST STATUS VISIBILITY lets Specialized Medical "
+            "check battery status, electrode contact, connectivity and whether ECG data is arriving. The support "
+            "team can help with technical issues during wear.",
         ],
-        "report_h2": 'How the Practice Reviews a <span class="landing-h2__accent">Seven-Day Study</span>',
+        "report_h2": 'Reviewing the 7-Day Holter <span class="landing-h2__accent">Final Report</span>',
         "report_id": "holter-7-day-report-heading",
         "report": [
-            "The ordering clinician receives a final report for review. The report may show rhythm patterns over "
-            "the available recording period, representative ECG strips and the times of symptoms the patient "
-            "recorded. Electrode contact, artifact and interruptions can affect the amount of interpretable data.",
+            "The final report summarizes rate and rhythm across the interpretable recording and may include ECG "
+            "strips and the times of logged symptoms. The ordering clinician can review the ECG around those times "
+            "and assess findings such as fast or slow rhythms, extra beats, and pauses." + cite(4, AHA_HOLTER),
         ],
+        "extra_refs": [(AHA_HOLTER, "American Heart Association. Holter monitor")],
         "evidence": None,
         "codes": ("More than 48 hours through 7 days", "93241", "93242", "93243", "93244"),
         "code_note": None,
-        "faq_h2": 'Questions About Extended Holter Monitoring <span class="landing-h2__accent">Through 7 Days</span>',
+        "faq_h2": 'Questions About Long-Term Holter Monitoring <span class="landing-h2__accent">Through 7 Days</span>',
         "faqs": [
-            ("How long does this extended Holter last?",
-             "It records ECG continuously for more than 48 hours through 7 days, as prescribed. Exactly 7 days is "
-             "the upper boundary of this service window."),
-            ("Why might a clinician order seven days instead of 48 hours?",
-             "Several days of recording can offer more opportunities to assess symptoms or rhythm changes that may "
-             "fall outside a one- or two-day window. The clinician chooses the duration based on the question "
-             "being evaluated."),
+            ("How long does a 7-day Holter monitor record?",
+             "This service records the ECG for more than 48 hours and up to 7 days. The ordering clinician "
+             "prescribes the wear period according to the question the study is intended to answer."),
+            ("What does a Holter record besides heart rate?",
+             "A pulse-based continuous heart rate monitor measures beats per minute. A Holter records the heart’s "
+             "electrical activity as an ECG, so the ordering clinician can review both rate and rhythm and compare "
+             "the recording with symptoms the patient logs."),
             ("Is seven-day Holter monitoring the same as mobile cardiac telemetry?",
              "No. Connected Holter studies provide LIVE TEST STATUS VISIBILITY during wear, and clinical findings "
              "are presented in the final report after the study and analysis are complete. With "
@@ -198,15 +218,20 @@ PAGES = [
              "Follow the instructions for the equipment supplied with your study. Ask the support team about water "
              "exposure and contact them if an electrode loosens or your skin becomes irritated."),
         ],
-        "form_intro": "Review multi-day setup, patient support, symptom logging and final reporting for your practice.",
+        "live_faq": ("What can the support team see during a connected Holter study?",
+                     "On a connected study, Specialized Medical can check battery status, electrode contact, "
+                     "connectivity and ECG data receipt. That information helps the support team troubleshoot during "
+                     "wear. The ordering clinician receives the clinical findings in the final report."),
+        "form_intro": "See how your practice can set up a Holter study for more than 48 hours through 7 days. Ask "
+                      "about S-Patch setup, symptom logging, connected-study support, and delivery of the final report.",
     },
     {
         "file": "extended-holter-monitoring-8-14-days.html",
         "slug": "extended-holter-monitoring-8-14-days",
         "service_id": "holter_8_14d",
         "title": "8–14 Day Extended Holter Monitoring | Specialized Medical",
-        "description": "8–14 day extended Holter with continuous ECG recording, LIVE TEST STATUS VISIBILITY on "
-                       "connected studies, and clinical findings in the final report.",
+        "description": "An extended Holter monitor records continuous ECG for 8 to 14 days as prescribed. Clinicians "
+                       "review rhythm and symptom timing in the final report.",
         "crumb": "8–14 Day Extended Holter",
         "h1": "8–14 Day Extended Holter Monitoring",
         "h1_html": '8–14 Day Extended <span class="landing-hero__title-accent">Holter Monitoring</span>',
@@ -216,40 +241,40 @@ PAGES = [
         "focus_mobile": "72% 45%",
         "tone": "navy",
         "alt": "Patient reading at home while wearing a two-disc S-Patch ECG monitor.",
-        "lead": "8–14 day extended Holter monitoring continuously records the ECG for the prescribed wear period. A "
-                "14-day Holter monitor provides the longest continuous Holter recording window in this program. On "
-                "connected studies, Specialized Medical can help the patient resolve technical issues during wear. "
-                "The ordering clinician receives clinical findings in the final report.",
+        "lead": "An extended Holter monitor records the heart’s electrical activity continuously during a prescribed "
+                "8 to 14 days of wear. This gives the clinician a longer recording window to review symptoms or "
+                "rhythm changes that may occur days apart. Specialized Medical can check test status on connected "
+                "studies and provides clinical findings in a final report.",
         "cta": "Request an 8–14 Day Holter Demo",
         "interest": "8–14 Day Extended Holter",
-        "fit_h2": 'When More Than Seven Days of Recording <span class="landing-h2__accent">May Help</span>',
+        "fit_h2": 'When an 8–14 Day Extended Holter Monitor <span class="landing-h2__accent">May Help</span>',
         "fit_id": "holter-8-14-when-heading",
         "fit": [
-            "The ordering clinician may want a longer continuous recording to review rhythm patterns across more "
-            "days, compare symptoms with the recorded rhythm or estimate how often certain rhythms occurred during "
-            "the study. The choice depends on the clinical question, symptom frequency, and whether the clinician "
-            "needs to receive qualifying findings while monitoring is underway. Very infrequent symptoms may "
-            "warrant a different monitoring strategy." + cite(1, ISHNE),
-            'When qualifying findings need to be communicated during the study, the clinician may consider '
-            '<a href="mobile-cardiac-telemetry-mct.html">mobile cardiac telemetry</a> instead.',
+            "The ordering clinician may choose 8 to 14 days when the clinical question calls for more than a week of "
+            "continuous ECG. The recording can help the clinician review symptoms that occur days apart and assess "
+            "how often a rhythm appears across the available ECG." + cite(1, ISHNE),
+            'For a recording prescribed for more than 48 hours through 7 days, see '
+            '<a href="long-term-holter-monitoring.html">Long-Term Holter Monitoring Through 7 Days</a>. When the '
+            'care team needs qualifying findings communicated during the study, the clinician may consider '
+            '<a href="mobile-cardiac-telemetry-mct.html">mobile cardiac telemetry (MCT)</a>.',
         ],
-        "flow_h2": 'What to Plan for During a <span class="landing-h2__accent">Longer Study</span>',
+        "flow_h2": 'Preparing for an Extended-Wear <span class="landing-h2__accent">Holter Monitor</span>',
         "flow_id": "holter-8-14-workflow-heading",
         "flow": [
-            "At enrollment, the practice can review how to wear the S-Patch, keep the assigned phone available, "
-            "log symptoms, and contact technical support. On connected studies, LIVE TEST STATUS VISIBILITY lets "
-            "Specialized Medical check electrode contact, battery status, connectivity and ECG data receipt during "
-            "wear. The team can contact the patient to help address an issue and keep the longer study on track. "
-            "Follow the instructions supplied for the specific monitor, including any prescribed electrode or "
-            "battery changes and return steps.",
+            "For a longer study, review how to wear the S-Patch, use the assigned phone and log symptoms. With LIVE "
+            "TEST STATUS VISIBILITY on connected studies, Specialized Medical can check battery status, electrode "
+            "contact and ECG data receipt. Follow the instructions for your equipment, including any battery or "
+            "electrode changes explained at setup.",
         ],
-        "report_h2": 'Reviewing the <span class="landing-h2__accent">Longer Recording</span>',
+        "report_h2": 'What an 8–14 Day Holter <span class="landing-h2__accent">Report Can Show</span>',
         "report_id": "holter-8-14-report-heading",
         "report": [
-            "The final report may summarize rate and rhythm patterns across the interpretable recording, the "
-            "frequency or burden of selected rhythms when available, recorded symptom times, and representative "
-            "ECG strips. The ordering clinician interprets the report alongside other clinical information.",
+            "The final report can summarize rate and rhythm over the interpretable ECG, provide representative ECG "
+            "strips, and show how logged symptoms line up with the recording. When reported, rhythm burden is the "
+            "portion of usable recording time spent in a specified rhythm. The ordering clinician reviews the "
+            "findings alongside the patient’s clinical history." + cite(5, AHA_HOLTER),
         ],
+        "extra_refs": [(AHA_HOLTER, "American Heart Association. Holter monitor")],
         "evidence": "In a study of 146 referred patients, a separate adhesive ECG patch worn for up to 14 days "
                     "detected more prespecified arrhythmia events over total wear time than a 24-hour Holter. The "
                     "study compared different devices and recording windows. It did not evaluate Specialized "
@@ -259,15 +284,17 @@ PAGES = [
                      "extends through 15 days.",
         "faq_h2": 'Questions About 8–14 Day Extended <span class="landing-h2__accent">Holter Monitoring</span>',
         "faqs": [
-            ("Does an 8–14-day Holter record only when I feel a symptom?",
-             "No. It is designed for continuous ECG recording during prescribed wear. Symptom entries add timing "
-             "and context to the ECG data available for review."),
-            ("Does 14 days mean I will have to change the battery or electrodes?",
-             "Follow the instructions provided with the specific device and supplies. The practice or support team "
-             "can explain what to do during your study."),
-            ("When does the clinician receive the findings from a 14-day Holter?",
-             "Specialized Medical presents clinical findings in the final report after the study and analysis are "
-             "complete. The ordering clinician reviews the report and determines the next steps."),
+            ("What does an extended Holter monitor record over 8 to 14 days?",
+             "It records the heart’s electrical activity as an ECG throughout the prescribed wear period. Patients "
+             "can log symptoms when they occur, and the ordering clinician can compare those times with the "
+             "available ECG."),
+            ("Can an extended-wear Holter monitor be worn for 14 days?",
+             "This service supports up to 14 days when prescribed. The setup team explains how to care for the "
+             "monitor and whether its instructions call for any battery or electrode changes during wear."),
+            ("When are results available from a 14-day Holter monitor?",
+             "Specialized Medical provides the ordering clinician with a final report after the recording and "
+             "analysis are complete. The clinician interprets the results and discusses next steps with the "
+             "patient."),
             ("What if the assigned phone loses its connection?",
              "Follow the instructions supplied at setup and contact study support if the connection problem "
              "persists or the equipment displays a problem. The support team can explain which data are available "
@@ -280,7 +307,9 @@ PAGES = [
              "The service described on this page covers 8–14 days. Contact the ordering clinician if a different "
              "monitoring duration is needed."),
         ],
-        "form_intro": "See how to set up longer continuous ECG studies and review their final reports in your practice.",
+        "form_intro": "See how your practice can set up 8 to 14 days of continuous ECG recording, prepare patients "
+                      "for longer wear, and review symptom timing, ECG strips, and available rhythm burden in the "
+                      "final report.",
     },
 ]
 
@@ -318,7 +347,7 @@ def jsonld(p):
     canonical = SITE + p["file"]
     image = SITE + "images/landing/" + p["image"] + ".jpg"
     org = {"@id": SITE + "#organization"}
-    cites = [ISHNE, CMS_ARTICLE, CMS_NCD] + ([BARRETT] if p["evidence"] else [])
+    cites = [ISHNE, CMS_ARTICLE, CMS_NCD] + ([BARRETT] if p["evidence"] else []) + [u for u, _ in p.get("extra_refs", [])]
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -368,9 +397,29 @@ def jsonld(p):
             },
             {"@type": "WebSite", "@id": SITE + "#website", "name": "Specialized Medical", "url": SITE,
              "publisher": org},
+            {
+                "@type": "FAQPage",
+                "@id": canonical + "#faq",
+                "mainEntity": [
+                    {"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": faq_text(a)}}
+                    for q, a in page_faqs(p)
+                ],
+            },
         ],
     }
     return json.dumps(graph, indent=2, ensure_ascii=False)
+
+
+def page_faqs(p):
+    """Visible FAQ list for a page; the FAQPage markup is built from the same list."""
+    return list(p["faqs"]) + [p.get("live_faq", LIVE_FAQ)] + list(p.get("faq_extra", []))
+
+
+def faq_text(a):
+    """Plain answer text for FAQPage: citation markers and tags removed."""
+    a = re.sub(r'<sup class="landing-cite">.*?</sup>', "", a)
+    return html.unescape(re.sub(r"<[^>]+>", "", a)).strip()
 
 
 def page_body(p):
@@ -401,7 +450,7 @@ def page_body(p):
                 <td data-label="When clinical findings are presented">{when}</td>
               </tr>""")
 
-    faqs = list(p["faqs"]) + [LIVE_FAQ] + list(p.get("faq_extra", []))
+    faqs = page_faqs(p)
     faq_items = []
     for i, (q, a) in enumerate(faqs):
         first = i == 0
@@ -419,6 +468,18 @@ def page_body(p):
     options = "\n".join(
         f'                  <option value="{e(o)}"{" selected" if o == p["interest"] else ""}>{e(o)}</option>'
         for o in INTEREST_OPTIONS)
+
+    default_steps = [
+        ("Enroll and prescribe", "The practice enrolls the patient and confirms the prescribed recording window."),
+        ("Apply and instruct", "The S-Patch is applied, and the patient learns how to log symptoms and whom to call."),
+        ("Wear with LIVE TEST STATUS VISIBILITY", "On connected studies, Specialized Medical follows battery, electrode "
+                                                  "contact, connectivity and data receipt."),
+        ("Final report", "After the study and analysis are complete, the ordering clinician receives the final report."),
+    ]
+    steps_html = "\n".join(f'          <li class="landing-flow__step"><strong>{t}</strong><span>{d}</span></li>'
+                           for t, d in p.get("steps", default_steps))
+    extra_refs = "".join(f'\n              <li><a href="{u}" target="_blank" rel="noopener noreferrer">{e(t, quote=False)}</a></li>'
+                         for u, t in p.get("extra_refs", []))
 
     code_range, g, rc, sa, pi = p["codes"]
     evidence = ""
@@ -581,10 +642,7 @@ def page_body(p):
         <h2 id="{p["flow_id"]}" class="landing-h2">{p["flow_h2"]}</h2>
 {chr(10).join('        <p class="landing-p">' + t + '</p>' for t in p["flow"])}
         <ol class="landing-flow landing-flow--holter" aria-label="Holter study steps">
-          <li class="landing-flow__step"><strong>Enroll and prescribe</strong><span>The practice enrolls the patient and confirms the prescribed recording window.</span></li>
-          <li class="landing-flow__step"><strong>Apply and instruct</strong><span>The S-Patch is applied, and the patient learns how to log symptoms and whom to call.</span></li>
-          <li class="landing-flow__step"><strong>Wear with LIVE TEST STATUS VISIBILITY</strong><span>On connected studies, Specialized Medical follows battery, electrode contact, connectivity and data receipt.</span></li>
-          <li class="landing-flow__step"><strong>Final report</strong><span>After the study and analysis are complete, the ordering clinician receives the final report.</span></li>
+{steps_html}
         </ol>
         <p class="landing-p">Equipment details and wear instructions are on the <a href="s-patch-cardiac-monitoring-system.html">S-Patch cardiac monitoring system</a> and <a href="services/equipment.html">cardiac monitoring equipment</a> pages.</p>
         <div class="landing-note landing-note--alert" role="note">
@@ -692,7 +750,7 @@ def page_body(p):
             <ol class="landing-refs">
               <li><a href="{ISHNE}" target="_blank" rel="noopener noreferrer">Steinberg JS, et al. 2017 ISHNE-HRS expert consensus statement on ambulatory ECG and external cardiac monitoring/telemetry. Ann Noninvasive Electrocardiol. 2017;22:e12447. PMCID: PMC6931745</a></li>
               <li><a href="{CMS_ARTICLE}" target="_blank" rel="noopener noreferrer">CMS Billing and Coding: External Ambulatory Electrocardiographic Monitoring, Article A60292</a></li>
-              <li><a href="{CMS_NCD}" target="_blank" rel="noopener noreferrer">CMS National Coverage Determination 20.15: Electrocardiographic Services</a></li>{barrett_ref}
+              <li><a href="{CMS_NCD}" target="_blank" rel="noopener noreferrer">CMS National Coverage Determination 20.15: Electrocardiographic Services</a></li>{barrett_ref}{extra_refs}
             </ol>
           </div>
         </div>

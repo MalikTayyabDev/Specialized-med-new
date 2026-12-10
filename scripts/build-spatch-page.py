@@ -14,13 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.specialized-med.com/"
 PAGE = "s-patch-cardiac-monitoring-system.html"
 CANON = SITE + PAGE
-TITLE = "S-Patch Cardiac Monitoring System | Specialized Medical"
-DESC = ("Explore the compact S-Patch wearable ECG monitor for Holter, Event and MCT studies, with live "
-        "transmission and nationwide turnkey support.")
-OG_TITLE = "S-Patch Cardiac Monitoring System"
-OG_DESC = ("A compact dual-disk wearable ECG system for Holter, Event and Mobile Cardiac Telemetry studies—"
-           "supported by live transmission and a turnkey service team.")
-TW_DESC = "One compact wearable ECG system for multiple prescribed ambulatory cardiac monitoring studies."
+TITLE = "S-Patch Wearable ECG Monitor | Specialized Medical"
+DESC = ("Explore the S-Patch heart monitor patch system for prescribed ECG studies. See how the wearable fits "
+        "and how the assigned phone sends data.")
+OG_TITLE = TITLE
+OG_DESC = DESC
+TW_DESC = DESC
 IMG = "s-patch-cardiac-monitoring-system-hero"
 IMG_URL = SITE + "images/landing/" + IMG + "-1920.jpg"
 IMG_ALT = "Patient wearing the two-component S-Patch cardiac monitor while a clinician checks placement"
@@ -30,10 +29,10 @@ MODIFIED_ISO = "2026-11-30"  # last substantive content edit
 DEMO = PAGE + "#request-demo"
 
 FAQS = [
-    ("What is the S-Patch cardiac monitoring system?",
-     "S-Patch is a compact dual-disk wearable ECG monitor used by Specialized Medical for prescribed ambulatory "
-     "studies. One thin lead connects the two components, and the system works with a dedicated cellular phone to "
-     "transmit ECG data in supported live-monitoring workflows."),
+    ("What is the S-Patch heart monitor patch?",
+     "The S-Patch is a wearable ECG monitor with two chest-worn components connected by a thin lead. Specialized "
+     "Medical uses it for prescribed ambulatory monitoring studies. The study type determines the recording and "
+     "reporting workflow."),
     ("Which cardiac monitoring studies can use S-Patch?",
      "Specialized Medical uses the S-Patch platform to support Holter Monitoring, Long-Term Holter Monitoring, Extended "
      "Holter Monitoring, Cardiac Event Monitoring and Mobile Cardiac Telemetry (MCT), depending on the physician's order and the selected workflow."),
@@ -51,16 +50,14 @@ FAQS = [
      "not a waterproof rating. Patients should follow the approved use and care instructions supplied with their "
      "prescribed study, including any guidance on showering and on repositioning electrodes, which should be done "
      "only according to those approved patient instructions."),
-    ("Does S-Patch transmit ECG data live?",
-     "In Specialized Medical's supported live-monitoring workflows, S-Patch ECG data is transmitted through a "
-     "dedicated cellular phone to the monitoring platform. This removes manual batch uploading and lets the support "
-     "team follow operational study status while the test is underway."),
-    ("What does the dedicated monitoring phone do?",
-     "The preconfigured phone connects to the S-Patch by Bluetooth and sends ECG data over one of five supported "
-     "cellular networks: AT&T, T-Mobile and Verizon in the United States, and Telcel and AT&T Mexico in Mexico, "
-     "subject to available coverage. Its "
-     "patient-facing functions are intentionally limited to device status and symptom logging, helping keep the "
-     "study workflow simple."),
+    ("Does the S-Patch send ECG data while I wear it?",
+     "In a connected study, the wearable sends ECG data to the assigned phone over Bluetooth. The phone relays "
+     "available data when it has cellular service. The ordering clinician receives clinical findings according to "
+     "the study type."),
+    ("What does the assigned phone do during a connected ECG patch study?",
+     "The phone relays information from the S-Patch to the monitoring platform. It also provides device-status and "
+     "symptom-logging functions for the study. Follow the setup team's instructions for keeping it powered, nearby, "
+     "and connected."),
     ("What happens if an electrode, battery or connection issue occurs?",
      "When operational indicators fall outside the expected range, Specialized Medical's support team can contact "
      "the patient and help troubleshoot the battery, electrode contact, Bluetooth connection, cellular connection or "
@@ -146,8 +143,7 @@ def jsonld():
              "description": "Nationwide turnkey cardiac monitoring support built around the S-Patch wearable ECG "
                             "system, live transmission, proactive patient assistance and physician-ready reporting."},
             {"@type": "MedicalWebPage", "@id": CANON + "#webpage", "url": CANON, "name": TITLE,
-             "description": "Equipment and service information for the S-Patch wearable ambulatory ECG monitoring "
-                            "system.",
+             "description": DESC,
              "inLanguage": "en-US", "isPartOf": {"@id": SITE + "#website"},
              "about": [{"@id": CANON + "#device"}, {"@id": CANON + "#service"}],
              "primaryImageOfPage": img, "publisher": org, "breadcrumb": {"@id": CANON + "#breadcrumb"},
@@ -297,8 +293,8 @@ def body():
             <span class="figma-hero__pill-dot" aria-hidden="true"></span>
             WEARABLE AMBULATORY ECG SYSTEM
           </p>
-          <h1 id="spatch-hero-heading" class="landing-hero__title">The S-Patch Cardiac <span class="landing-hero__title-accent">Monitoring System</span></h1>
-          <p class="landing-hero__lead landing-answer">One compact dual-disk system for Holter, longer Holter, Event and Mobile Cardiac Telemetry studies—with live ECG transmission, a dedicated cellular phone and turnkey support from Specialized Medical.</p>
+          <h1 id="spatch-hero-heading" class="landing-hero__title">S-Patch Wearable <span class="landing-hero__title-accent">ECG Monitor</span></h1>
+          <p class="landing-hero__lead landing-answer">The S-Patch is a heart monitor patch system used for prescribed Holter, extended Holter, Cardiac Event Monitoring, and Mobile Cardiac Telemetry studies. Two small chest-worn components connect through a thin lead. On connected studies, the assigned phone relays ECG data when cellular service is available.</p>
           <div class="landing-hero__actions">
             {cta("hero_pilot", "Start a No-Risk Pilot Program")}
             {cta("hero_how", "See How S-Patch Works", "figma-btn figma-btn--outline-dark", PAGE + "#how-it-works")}
@@ -328,8 +324,8 @@ def body():
       <div class="figma-container landing-definition">
         <div>
           <p class="landing-eyebrow">Direct answer</p>
-          <h2 id="spatch-what-heading" class="landing-h2">What Is the <span class="landing-h2__accent">S-Patch?</span></h2>
-          <p class="landing-p landing-answer">S-Patch is a compact wearable ECG monitor built around two small circular components connected by one thin lead. Specialized Medical uses the system to support multiple physician-prescribed ambulatory cardiac monitoring studies through one familiar equipment and reporting workflow.</p>
+          <h2 id="spatch-what-heading" class="landing-h2">What Is a Wearable <span class="landing-h2__accent">ECG Patch?</span></h2>
+          <p class="landing-p landing-answer">A wearable ECG patch records the heart’s electrical activity during a prescribed study. Specialized Medical’s portable heart monitor patch uses two small chest-worn components connected by a lead. The prescribed test determines the recording period and when clinical findings are delivered.</p>
           <div class="landing-answer-box"><strong>In practical terms:</strong> practices can use one patient-friendly platform for short Holter studies, longer Holter studies, Cardiac Event Monitoring and Mobile Cardiac Telemetry instead of managing a different device workflow for every study type.</div>
           <p class="landing-p">The monitor pairs with a dedicated, preconfigured phone. In supported live workflows, that phone automatically transmits ECG data through an available cellular network. Patients do not need to upload recordings manually or navigate a general-purpose smartphone.</p>
           <p class="landing-reviewed">Published and reviewed for service accuracy by Specialized Medical LLC. Last reviewed {REVIEW_TEXT}.</p>
@@ -381,8 +377,8 @@ def body():
     <section class="landing-section landing-section--center" aria-labelledby="spatch-wear-heading">
       <div class="figma-container">
         <p class="landing-eyebrow">Designed for wearability</p>
-        <h2 id="spatch-wear-heading" class="landing-h2">A Small Monitor That Stays Out of the <span class="landing-h2__accent">Patient&rsquo;s Way</span></h2>
-        <p class="landing-p landing-section__intro">The S-Patch configuration is intentionally simple: two low-profile disks, one connecting lead and a dedicated phone that handles transmission.</p>
+        <h2 id="spatch-wear-heading" class="landing-h2">Wearing the S-Patch <span class="landing-h2__accent">Heart Monitor</span></h2>
+        <p class="landing-p landing-section__intro">At setup, the care team shows the patient how to wear the two components and how to care for the electrodes. Follow the instructions supplied for your study for skin care, water exposure, and any battery or electrode changes. For a connected study, keep the assigned phone nearby and charged as instructed.</p>
         <div class="landing-feature-grid" role="list">
           <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Two-component design</h3><p class="landing-p">The disks sit on two instructed skin locations. The single lead can be routed beneath clothing to support a more discreet patient experience.</p></div>
           <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Lightweight for daily wear</h3><p class="landing-p">At approximately 0.6 ounces, S-Patch is designed to minimize bulk while the patient moves through normal day-to-day activities.</p></div>
@@ -394,8 +390,8 @@ def body():
     <section class="landing-section landing-section--muted landing-section--center" aria-labelledby="spatch-transmission-heading">
       <div class="figma-container">
         <p class="landing-eyebrow">Always Connected workflow</p>
-        <h2 id="spatch-transmission-heading" class="landing-h2">ECG Transmission Without <span class="landing-h2__accent">Manual Uploading</span></h2>
-        <p class="landing-p landing-section__intro">The assigned monitoring phone connects to S-Patch over Bluetooth and transmits ECG data over a supported cellular network. The phone is dedicated to the study and keeps the patient experience intentionally simple.</p>
+        <h2 id="spatch-transmission-heading" class="landing-h2">How S-Patch Sends <span class="landing-h2__accent">ECG Data</span></h2>
+        <p class="landing-p landing-section__intro">In a connected study, the wearable communicates with the assigned phone over Bluetooth. The phone sends available ECG data to the monitoring platform through cellular service. Patients can check device status and log symptoms according to the study instructions. See <a href="live-ecg-monitoring.html">Live ECG Monitoring</a> for the connection and reporting workflow.</p>
         <p class="landing-p landing-section__intro">Specialized Medical's Always Connected technology supports five cellular networks across two countries: AT&amp;T, T-Mobile and Verizon in the United States, and Telcel and AT&amp;T Mexico in Mexico. This expanded connectivity helps maintain live ECG data transmission in supported monitoring configurations, subject to available coverage and network conditions.</p>
         <div class="landing-feature-grid" role="list">
           <div class="landing-feature-card" role="listitem"><h3 class="landing-h3">Only two patient screens</h3><p class="landing-p">Device Status and Log Symptoms—without web browsing, email, games or unnecessary settings.</p></div>
@@ -461,8 +457,8 @@ def body():
       <div class="figma-container">
         <div class="landing-cta-block__box">
           <div class="landing-cta-block__copy">
-            <h2 id="spatch-cta-heading" class="landing-h2">See S-Patch in Your Own Workflow</h2>
-            <p class="landing-p">Request a demonstration or ask about a small no-obligation pilot for your physician practice, cardiology group, hospital or health system.</p>
+            <h2 id="spatch-cta-heading" class="landing-h2">Request an S-Patch Demonstration</h2>
+            <p class="landing-p">See how your practice can fit the wearable, connect the assigned phone for supported studies, and receive ECG reports. Tell us which studies your team orders so we can show how the S-Patch would fit your workflow.</p>
             <ul class="landing-checks">
               <li>Confirm study types and practice fit</li>
               <li>Review enrollment, hookup and reporting</li>

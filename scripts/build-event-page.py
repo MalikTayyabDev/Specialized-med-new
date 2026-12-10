@@ -7,6 +7,7 @@ post-tavr-cardiac-monitoring.html so all landing pages stay in sync.
 """
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,8 +15,8 @@ SITE = "https://www.specialized-med.com/"
 PAGE = "cardiac-event-monitoring.html"
 CANON = SITE + PAGE
 TITLE = "Cardiac Event Monitoring (1-30 Days) | Specialized Medical"
-DESC = ("Cardiac event monitoring for up to 30 days, with symptom logging, live test-status visibility when "
-        "connected, and physician-directed reporting.")
+DESC = ("Learn how a heart event monitor records ECG around symptoms, compare event monitoring with Holter "
+        "monitoring, and see what your practice receives.")
 H1 = "Cardiac Event Monitoring for Physician Practices"
 CTA = "Request an Event Monitoring Demo"
 ALT = ("Young adult woman holding an assigned phone while wearing a two-component S-Patch cardiac event "
@@ -29,10 +30,12 @@ UPDATED_ISO = "2026-12-01"
 ISHNE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931745/"
 AHA = ("https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia/"
        "cardiac-event-recorder")
+AHA_HOLTER = ("https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia/"
+              "holter-monitor")
 
 
 def cite(*nums):
-    urls = {1: ISHNE, 2: AHA}
+    urls = {1: ISHNE, 2: AHA, 3: AHA_HOLTER}
     return "".join(f'<sup class="landing-cite"><a href="{urls[n]}" target="_blank" rel="noopener noreferrer">'
                    f'[{n}]</a></sup>' for n in nums)
 
@@ -48,10 +51,10 @@ def phone_link(placement, cls, label):
 
 
 FAQS = [
-    ("What is a cardiac event monitor?",
-     "It is an ambulatory ECG system used to capture rhythm information during intermittent symptoms or selected "
-     "automatically detected events. The physician uses the recorded ECG and symptom context to evaluate the "
-     "clinical question." + cite(1, 2)),
+    ("What does a heart event monitor record?",
+     "An event monitor for the heart records ECG associated with a symptom or a selected automatically detected "
+     "event, depending on the configuration. The ordering clinician can review the available ECG alongside the "
+     "time the patient logged a symptom." + cite(2)),
     ("How long is Event Monitoring prescribed?",
      "Specialized Medical supports prescribed Event Monitoring studies of up to 30 days. The ordering clinician "
      "chooses the duration; patients should follow that prescription rather than assume every study lasts a full "
@@ -151,6 +154,11 @@ def jsonld():
                 {"@type": "ListItem", "position": 2, "name": "Cardiac Monitoring Services",
                  "item": SITE + "cardiac-monitoring-services.html"},
                 {"@type": "ListItem", "position": 3, "name": "Cardiac Event Monitoring", "item": CANON}]},
+            {"@type": "FAQPage", "@id": CANON + "#faq", "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", re.sub(
+                     r'<sup class="landing-cite">.*?</sup>', "", a))).strip()}}
+                for q, a in FAQS]},
         ],
     }
     return json.dumps(graph, indent=2, ensure_ascii=False)
@@ -314,8 +322,8 @@ def body():
             INTERMITTENT SYMPTOMS | LIVE TEST STATUS | PHYSICIAN-DIRECTED NOTIFICATIONS
           </p>
           <h1 id="event-hero-heading" class="landing-hero__title">Cardiac Event Monitoring for <span class="landing-hero__title-accent">Physician Practices</span></h1>
-          <p class="landing-hero__lead landing-answer">A cardiac event monitor captures ECG information associated with symptoms or selected automatically detected events, depending on the prescribed configuration. Specialized Medical provides cardiac event monitoring for up to 30 days, with symptom logging and communication of qualifying findings under the ordering physician’s notification protocol.{cite(1, 2)}</p>
-          <p class="landing-hero__lead">Specialized Medical combines connected monitoring, a simple patient symptom logger, LIVE technical-status visibility and patient support. Qualifying findings are presented during the study according to the ordering physician&rsquo;s notification protocol, followed by a physician-ready final report.</p>
+          <p class="landing-hero__lead landing-answer">A cardiac event monitor is a portable ECG device that records heart rhythm around a logged symptom or a selected event detected automatically, depending on the configuration. Specialized Medical provides cardiac event monitoring for up to 30 days, as prescribed. Patients can log symptoms on the assigned phone during a connected study so the care team can compare those times with available ECG data.{cite(1, 2)}</p>
+          <p class="landing-hero__lead">During connected studies, Specialized Medical can check battery status, electrode contact and connectivity and help the patient resolve technical issues. Findings that meet the ordering physician&rsquo;s notification criteria are communicated during the study under that protocol. The physician also receives a final report for review.</p>
           <div class="landing-hero__actions">
             {demo_link("hero")}
             {phone_link("hero", "figma-btn figma-btn--outline-dark", "Call 1-855-773-2633")}
@@ -362,13 +370,13 @@ def body():
     <!-- 04 How it works -->
     <section class="landing-section landing-section--muted" aria-labelledby="event-how-heading">
       <div class="figma-container">
-        <h2 id="event-how-heading" class="landing-h2">How Event Monitoring Works &ndash; and <span class="landing-h2__accent">How It Differs</span></h2>
-        <p class="landing-p landing-answer">The patient wears the prescribed monitor and uses the assigned phone to record symptoms. Patient-marked events and selected automatically detected events, when enabled, enter the Event Monitoring review and communication workflow.</p>
+        <h2 id="event-how-heading" class="landing-h2">How Cardiac Event <span class="landing-h2__accent">Monitoring Works</span></h2>
+        <p class="landing-p landing-answer">The patient wears the prescribed monitor and uses Log Symptoms on the assigned phone as instructed. The monitoring team reviews available ECG around logged symptoms and selected automatically detected events when automatic capture is enabled.{cite(2, 1)}</p>
         <ol class="landing-flow landing-flow--event" aria-label="Four-step Event Monitoring process">
-          <li class="landing-flow__step"><strong>Prescribe</strong><span>Prescribe the study and agree on notification criteria.</span></li>
-          <li class="landing-flow__step"><strong>Set up</strong><span>Set up the monitor and assigned phone; teach symptom logging.</span></li>
-          <li class="landing-flow__step"><strong>Capture and review</strong><span>Capture and review events under the prescribed workflow.</span></li>
-          <li class="landing-flow__step"><strong>Findings and final report</strong><span>Present qualifying findings during the study and deliver the final report.</span></li>
+          <li class="landing-flow__step"><strong>Prescribe.</strong><span>The ordering physician selects the duration and specifies the criteria for notification.</span></li>
+          <li class="landing-flow__step"><strong>Enroll and set up.</strong><span>The practice enrolls the patient, fits the device and explains how to log symptoms and reach support.</span></li>
+          <li class="landing-flow__step"><strong>Capture and review.</strong><span>The monitoring team reviews patient-marked and selected automatic events under the prescribed workflow.</span></li>
+          <li class="landing-flow__step"><strong>Communicate and report.</strong><span>The team communicates qualifying findings under the physician&rsquo;s protocol and delivers a final report.</span></li>
         </ol>
         <p class="landing-p">Event Monitoring focuses on event capture and symptom correlation. Holter and Long-Term Holter provide continuous recording with clinical findings presented after the final report. <a href="mobile-cardiac-telemetry-mct.html">MCT</a> adds a distinct service involving concurrent computerized rhythm analysis and attended surveillance. The ordering physician selects the service that fits the clinical need.{cite(1)}</p>
         <p class="landing-p">Using a connected monitor does not make every test MCT. The prescribed service determines which findings are reviewed, how they are presented and when the practice is contacted. All prescribed services are described on <a href="cardiac-monitoring-services.html">Cardiac Monitoring Services</a>.</p>
@@ -433,8 +441,9 @@ def body():
     <!-- 09 Comparison -->
     <section class="landing-section" id="compare-event" aria-labelledby="event-compare-heading">
       <div class="figma-container">
-        <h2 id="event-compare-heading" class="landing-h2">Compare Event Monitoring, <span class="landing-h2__accent">Holter and MCT</span></h2>
-        <p class="landing-p">Select the test for the clinical question and the required timing of findings. These are Specialized Medical service descriptions; the physician determines the appropriate prescription.</p>
+        <h2 id="event-compare-heading" class="landing-h2">Event Monitor vs. <span class="landing-h2__accent">Holter Monitor</span></h2>
+        <p class="landing-p landing-answer">A Holter monitor records ECG continuously during a prescribed window, such as 24&ndash;48 hours or a longer extended Holter study. A cardiac event monitor focuses on ECG around logged symptoms and selected automatic events when enabled. Specialized Medical offers event monitoring for up to 30 days, as prescribed.{cite(3)}</p>
+        <p class="landing-p">With Specialized Medical&rsquo;s Holter services, the ordering clinician receives findings in the final report. For cardiac event monitoring, findings that meet the ordering physician&rsquo;s criteria are communicated during the study, and the physician also receives a final report. The clinician considers symptom frequency and the purpose of the study when choosing a service.</p>
         <div class="landing-table-wrap" role="region" aria-label="Event Monitoring compared with Holter and MCT" tabindex="0">
           <table class="landing-table landing-table--stack">
             <caption class="landing-table__caption">Specialized Medical monitoring services by prescribed window, focus and timing of clinical findings</caption>
@@ -473,8 +482,8 @@ def body():
       <div class="figma-container">
         <div class="landing-cta-block__box">
           <div class="landing-cta-block__copy">
-            <h2 id="event-cta-heading" class="landing-h2">See Event Monitoring in Your Practice&rsquo;s Workflow</h2>
-            <p class="landing-p">Request a demonstration of the S-Patch, assigned phone, digital symptom logging, LIVE technical-status view, notification process and physician reporting portal. Tell us about your current monitoring workflow and the patients your practice serves.</p>
+            <h2 id="event-cta-heading" class="landing-h2">Request a Cardiac Event Monitoring Demo</h2>
+            <p class="landing-p">For physician practices. See how your team can enroll a patient, teach symptom logging, set physician-directed notification instructions and review the final report.</p>
             <p class="landing-p landing-cta-block__phone">Call: {phone_link("form", "", "1-855-SPEC-MED (1-855-773-2633)").replace('class="" ', '')}</p>
             <p class="landing-p landing-cta-block__support"><strong>Patients:</strong> for monitor or setup questions, use the support number supplied with your study. For urgent symptoms, call 911.</p>
           </div>
@@ -549,6 +558,7 @@ def body():
             <ol class="landing-refs">
               <li><a href="{ISHNE}" target="_blank" rel="noopener noreferrer">Steinberg JS, et al. 2017 ISHNE-HRS expert consensus statement on ambulatory ECG and external cardiac monitoring/telemetry. Ann Noninvasive Electrocardiol. 2017;22:e12447. PMCID: PMC6931745</a></li>
               <li><a href="{AHA}" target="_blank" rel="noopener noreferrer">American Heart Association. Cardiac Event Recorder. Reviewed October 10, 2024.</a></li>
+              <li><a href="{AHA_HOLTER}" target="_blank" rel="noopener noreferrer">American Heart Association. Holter Monitor.</a></li>
             </ol>
           </div>
         </div>

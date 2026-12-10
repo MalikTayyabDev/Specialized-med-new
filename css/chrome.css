@@ -930,3 +930,11 @@ main .figma-container {
     min-width: 0;
   }
 }
+
+/* Footer service links (Stage 3B): seven links wrap and stay centered on every width. */
+.figma-footer__triple {
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 28px;
+  row-gap: 8px;
+}
