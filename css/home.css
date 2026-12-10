@@ -4670,3 +4670,29 @@ video.figma-ecg__video {
   column-gap: 28px;
   row-gap: 8px;
 }
+
+/* Homepage hero overlay (Stage 3F): whole pill is the click target, with a visible keyboard focus ring. */
+.figma-hero__chip a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 45px;
+}
+
+.figma-hero__chip a:hover {
+  color: var(--color-red, #c9222f);
+}
+
+.figma-hero__chip a:focus-visible {
+  outline: 3px solid var(--color-red, #c9222f);
+  outline-offset: 3px;
+}
+
+/* Workflow step badges: darker red on the pink tile for WCAG AA contrast. */
+.figma-wstep__badge {
+  color: #a51c27;
+}

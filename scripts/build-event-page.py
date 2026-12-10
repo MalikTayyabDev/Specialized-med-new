@@ -487,8 +487,17 @@ def body():
             <p class="landing-p landing-cta-block__phone">Call: {phone_link("form", "", "1-855-SPEC-MED (1-855-773-2633)").replace('class="" ', '')}</p>
             <p class="landing-p landing-cta-block__support"><strong>Patients:</strong> for monitor or setup questions, use the support number supplied with your study. For urgent symptoms, call 911.</p>
           </div>
-          <form class="landing-cta-form" action="https://api.web3forms.com/submit" method="POST" data-track-start="demo_form_start" data-track-success="generate_lead" data-track-error="demo_form_error" data-success-message="Thank you. Your Event Monitoring demo request has been sent to the Specialized Medical team." data-error-message="We could not confirm that your request was sent. Please try again or call 1-855-773-2633.">
+          <form class="landing-cta-form" action="https://api.web3forms.com/submit" method="POST" data-form-name="cardiac_event_monitoring_demo" data-track-start="demo_form_start" data-track-success="none" data-track-error="demo_form_error" data-success-message="Thank you. Your Event Monitoring demo request has been sent to the Specialized Medical team." data-error-message="We could not confirm that your request was sent. Please try again or call 1-855-773-2633.">
             <input type="hidden" name="access_key" value="8ec7a28a-1979-4c39-8791-18fbf60bba44">
+            <input type="hidden" name="page_url" value="">
+            <input type="hidden" name="referrer" value="">
+            <input type="hidden" name="utm_source" value="">
+            <input type="hidden" name="utm_medium" value="">
+            <input type="hidden" name="utm_campaign" value="">
+            <input type="hidden" name="utm_term" value="">
+            <input type="hidden" name="utm_content" value="">
+            <input type="hidden" name="gclid" value="">
+            <input type="hidden" name="msclkid" value="">
             <input type="hidden" name="subject" value="Event Monitoring Demo Request">
             <input type="hidden" name="from_page" value="cardiac-event-monitoring">
             <input type="hidden" name="originating_service" value="event_monitoring">

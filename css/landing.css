@@ -49,7 +49,7 @@
   object-position: center center;
 }
 .landing-hero__plate--cardiac-event-monitoring {
-  background-image: url("../images/landing/cardiac-event-monitoring.webp?v=245b83b8ee");
+  background-image: url("../images/landing/cardiac-event-monitoring.webp?v=11abb89e02");
 }
 .landing-hero__plate--ambulatory-cardiac-monitoring {
   background-image: url("../images/landing/ambulatory-cardiac-monitoring.jpg?v=a8e86e9f93");
@@ -118,7 +118,7 @@
   background-image: url("../images/landing/post-tavr-cardiac-monitoring.jpg?v=8adbed3956");
 }
 .landing-hero__plate--cardiology-practice-cardiac-monitoring {
-  background-image: url("../images/landing/cardiology-practice-cardiac-monitoring.jpg?v=52bd843d7f");
+  background-image: url("../images/landing/cardiology-practice-cardiac-monitoring.jpg?v=a4178fa150");
 }
 
 /* Media layer: absolute fill inside the plate */
@@ -804,7 +804,7 @@
 .landing-figure__cap {
   margin-top: 0.5rem;
   font-size: 0.85rem;
-  color: rgba(35, 31, 30, 0.6);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .landing-media-pair {

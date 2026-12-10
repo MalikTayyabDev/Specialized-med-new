@@ -25,7 +25,7 @@
 .svc-hero__bg {
   position: absolute;
   inset: 0;
-  background-image: url("../images/figma-services/Group%201261157514.png?v=70f408601a");
+  background-image: url("../images/figma-services/Group%201261157514.webp?v=88e205a59e");
   background-size: cover;
   /* Keep subjects (two people) visible: bias to top-right */
   background-position: right center;
@@ -34,7 +34,7 @@
 
 /* Clinical Stories page uses a different hero banner */
 .services-page[data-page="clinical-stories"] .svc-hero__bg {
-  background-image: url("../images/figma-services/Group%201261157514.png?v=70f408601a");
+  background-image: url("../images/figma-services/Group%201261157514.webp?v=88e205a59e");
   background-position: right center;
 }
 
@@ -266,7 +266,7 @@ a.svc-breakdown-card:focus-visible .svc-breakdown-card__title {
   margin: 0 0 1rem;
   font-size: 1rem;
   line-height: 1.45;
-  color: rgba(35, 31, 30, 0.5);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .svc-split__text:last-of-type {
@@ -660,7 +660,7 @@ p.svc-workflow__footer {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.55;
-  color: rgba(35, 31, 30, 0.5);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .svc-reporting__sublist {
@@ -718,9 +718,12 @@ p.svc-workflow__footer {
 }
 
 .svc-reporting__dot {
+  /* 9px dot inside a 24px touch target (WCAG 2.2 target size) */
+  box-sizing: content-box;
   width: 9px;
   height: 9px;
-  padding: 0;
+  padding: 7.5px;
+  background-clip: content-box;
   border: 0;
   border-radius: 50%;
   background: rgba(35, 31, 30, 0.25);
@@ -859,7 +862,7 @@ p.svc-workflow__footer {
   margin: 0 0 1rem;
   font-size: 0.875rem;
   line-height: 1.55;
-  color: rgba(35, 31, 30, 0.5);
+  color: rgba(35, 31, 30, 0.72);
   white-space: pre-line;
 }
 
@@ -909,7 +912,7 @@ p.svc-workflow__footer {
 .svc-tavr__sub {
   margin: 0 0 0.75rem;
   font-size: 1rem;
-  color: rgba(35, 31, 30, 0.5);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .svc-tavr__text {
@@ -917,7 +920,7 @@ p.svc-workflow__footer {
   max-width: 66rem;
   font-size: 1rem;
   line-height: 1.55;
-  color: rgba(35, 31, 30, 0.5);
+  color: rgba(35, 31, 30, 0.72);
 }
 
 .svc-figma-cta {

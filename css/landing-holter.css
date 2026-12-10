@@ -187,6 +187,8 @@
 
 .landing-page--holter .landing-cta-block__copy a {
   color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Header: shorter demo label */

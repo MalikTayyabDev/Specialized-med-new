@@ -252,6 +252,11 @@
         if (typeof window.fetch !== "function") return;
         e.preventDefault();
         if (submitBtn && submitBtn.disabled) return;
+        // Never send an incomplete form (also covers forms marked novalidate).
+        if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+          if (typeof form.reportValidity === "function") form.reportValidity();
+          return;
+        }
         // Diagnostic only: an attempt is not a lead.
         if (submitEvent) {
           var attempt = { page_path: window.location.pathname };

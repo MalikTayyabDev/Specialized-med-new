@@ -391,6 +391,8 @@
           try {
             window.sessionStorage.setItem("sm_form_submitted", "1");
             window.sessionStorage.setItem("sm_form_submitted_at", String(Date.now()));
+            // thanks.html counts exactly one lead (sm_generate_lead) for this form.
+            window.sessionStorage.setItem("sm_lead_form_name", form.getAttribute("data-form-name") || "contact_form");
           } catch (_) {}
 
           // Redirect first (some browsers/extensions can interfere after form.reset()).
